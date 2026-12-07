@@ -67,7 +67,6 @@ public class PanelEstudiantes extends JPanel {
 
         JPanel norte = new JPanel(new BorderLayout());
         norte.add(formulario, BorderLayout.CENTER);
-        norte.add(lblEstado, BorderLayout.SOUTH);
         add(norte, BorderLayout.NORTH);
 
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -122,7 +121,7 @@ public class PanelEstudiantes extends JPanel {
                 txtCorreo.getText());
         refrescar();
         limpiar();
-        estado("Estudiante registrado correctamente.", new Color(0, 120, 0));
+        Mensajes.info(this, "Estudiante registrado correctamente.");
     }
 
     private void guardarCambios() {
@@ -130,7 +129,7 @@ public class PanelEstudiantes extends JPanel {
                 txtCorreo.getText());
         refrescar();
         limpiar();
-        estado("Cambios guardados correctamente.", new Color(0, 120, 0));
+        Mensajes.info(this, "Cambios guardados correctamente.");
     }
 
     private void seleccionar() {
