@@ -27,7 +27,7 @@ public class PanelEstudiantes extends JPanel {
     private final JTextField txtCorreo = new JTextField(24);
     private final JButton btnRegistrar = new JButton("Registrar estudiante");
     private final JButton btnGuardar = new JButton("Guardar cambios");
-    private final JButton btnNuevo = new JButton("Limpiar / Nuevo");
+    private final JButton btnNuevo = new JButton("Limpiar formulario");
     private final JLabel lblEstado = new JLabel(" ");
     private final JLabel lblTotal = new JLabel(" ");
     private final DefaultTableModel modelo = new DefaultTableModel(
