@@ -16,6 +16,9 @@ public final class EstadisticaNotas {
      * @return por ejemplo "15,00", o "Sin notas" si el estudiante no tiene ninguna nota
      */
     public static String promedio(List<BigDecimal> notas) {
+        if (notas.isEmpty()) {
+            return "Sin notas";
+        }
         BigDecimal suma = BigDecimal.ZERO;
         for (BigDecimal nota : notas) {
             suma = suma.add(nota);
