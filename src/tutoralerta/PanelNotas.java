@@ -158,9 +158,4 @@ public class PanelNotas extends JPanel {
         llenarTabla(repo.notasDe(idAbierta));
         Mensajes.info(this, "La evaluación se guardó con las notas de todo el curso.");
     }
-
-    private void estado(String texto, Color color) {
-        lblEstado.setForeground(color);
-        lblEstado.setText(texto);
-    }
 }
