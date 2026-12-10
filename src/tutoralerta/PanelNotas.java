@@ -1,4 +1,6 @@
+
 package tutoralerta;
+
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.math.BigDecimal;
@@ -19,21 +21,31 @@ import javax.swing.table.DefaultTableModel;
 
 /** HU-B3: registrar las notas de una evaluación para todo el curso y volver a abrirlas. */
 public class PanelNotas extends JPanel {
+
     private static final long serialVersionUID = 1L;
 
     private final Repositorio repo;
     private final JTextField txtNombre = new JTextField(18);
-    private final JTextField txtFecha = new JTextField(Validador.formatear(LocalDate.now()), 10);
+    private final JTextField txtFecha = new JTextField(
+            Validador.formatear(LocalDate.now()), 10);
+
     private final JButton btnCargar = new JButton("Cargar estudiantes");
     private final JButton btnGuardar = new JButton("Guardar evaluación");
     private final JButton btnNueva = new JButton("Nueva evaluación");
     private final JButton btnAbrir = new JButton("Abrir");
-    private final DefaultComboBoxModel<Evaluacion> modeloCombo = new DefaultComboBoxModel<>();
-    private final JComboBox<Evaluacion> combo = new JComboBox<>(modeloCombo);
+
+    private final DefaultComboBoxModel<Evaluacion> modeloCombo =
+            new DefaultComboBoxModel<>();
+
+    private final JComboBox<Evaluacion> combo =
+            new JComboBox<>(modeloCombo);
+
     private final DefaultTableModel modelo = new DefaultTableModel(
             new Object[]{"Cédula", "Apellidos", "Nombres",
-                    "Nota (0 a " + Validador.NOTA_MAX.toPlainString() + ")", "Promedio"},
+                "Nota (0 a " + Validador.NOTA_MAX.toPlainString() + ")",
+                "Promedio"},
             0) {
+
         private static final long serialVersionUID = 1L;
 
         @Override
@@ -41,11 +53,15 @@ public class PanelNotas extends JPanel {
             return columna == 3;
         }
     };
+
     private final JTable tabla = new JTable(modelo);
-    private Integer idAbierta = null; // null = evaluación nueva
+
+    private Integer idAbierta = null;
 
     public PanelNotas(Repositorio repo) {
+
         this.repo = repo;
+
         setLayout(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -65,32 +81,48 @@ public class PanelNotas extends JPanel {
         JPanel norte = new JPanel(new BorderLayout());
         norte.add(abrir, BorderLayout.NORTH);
         norte.add(datos, BorderLayout.SOUTH);
-        add(norte, BorderLayout.NORTH);
 
+        add(norte, BorderLayout.NORTH);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
 
         JPanel sur = new JPanel(new FlowLayout(FlowLayout.LEFT));
         sur.add(btnGuardar);
+
         add(sur, BorderLayout.SOUTH);
 
         tabla.putClientProperty("terminateEditOnFocusLost", Boolean.TRUE);
-        btnCargar.addActionListener(e -> Mensajes.proteger(this, this::cargarEstudiantes));
-        btnGuardar.addActionListener(e -> Mensajes.proteger(this, this::guardar));
+
+        btnCargar.addActionListener(e ->
+                Mensajes.proteger(this, this::cargarEstudiantes));
+
+        btnGuardar.addActionListener(e ->
+                Mensajes.proteger(this, this::guardar));
+
         btnNueva.addActionListener(e -> nueva());
-        btnAbrir.addActionListener(e -> Mensajes.proteger(this, this::abrir));
+
+        btnAbrir.addActionListener(e ->
+                Mensajes.proteger(this, this::abrir));
+
         refrescar();
     }
 
     /** Actualiza la lista de evaluaciones guardadas. */
     public void refrescar() {
+
         modeloCombo.removeAllElements();
+
         for (Evaluacion e : repo.listarEvaluaciones()) {
             modeloCombo.addElement(e);
         }
+
         if (idAbierta != null) {
+
             Evaluacion abierta = repo.buscarEvaluacion(idAbierta);
+
             if (abierta != null) {
+
                 for (int i = 0; i < modeloCombo.getSize(); i++) {
+
                     if (modeloCombo.getElementAt(i).getId() == idAbierta) {
                         combo.setSelectedIndex(i);
                     }
@@ -100,6 +132,7 @@ public class PanelNotas extends JPanel {
     }
 
     private void nueva() {
+
         idAbierta = null;
         txtNombre.setText("");
         txtFecha.setText(Validador.formatear(LocalDate.now()));
@@ -107,61 +140,100 @@ public class PanelNotas extends JPanel {
     }
 
     private void cargarEstudiantes() {
+
         Validador.parseFecha(txtFecha.getText());
-        llenarTabla(idAbierta == null ? new HashMap<String, BigDecimal>() : repo.notasDe(idAbierta));
+
+        llenarTabla(idAbierta == null
+                ? new HashMap<String, BigDecimal>()
+                : repo.notasDe(idAbierta));
     }
 
     private void llenarTabla(Map<String, BigDecimal> guardadas) {
+
         List<Estudiante> lista = repo.listarEstudiantes();
+
         if (lista.isEmpty()) {
+
             modelo.setRowCount(0);
-            throw new ValidacionException("No hay estudiantes registrados. Registre estudiantes primero.");
+
+            throw new ValidacionException(
+                    "No hay estudiantes registrados. Registre estudiantes primero.");
         }
+
         modelo.setRowCount(0);
+
         for (Estudiante e : lista) {
+
             BigDecimal nota = guardadas.get(e.getCedula());
             BigDecimal promedio = repo.promedioDe(e.getCedula());
+
             modelo.addRow(new Object[]{
-                    e.getCedula(),
-                    e.getApellidos(),
-                    e.getNombres(),
-                    nota == null ? "" : nota.toPlainString(),
-                    promedio == null ? "-" : promedio.toPlainString()
+                e.getCedula(),
+                e.getApellidos(),
+                e.getNombres(),
+                nota == null ? "" : nota.toPlainString(),
+                promedio == null ? "-" : promedio.toPlainString()
             });
         }
     }
 
     private void abrir() {
-        Evaluacion seleccionada = (Evaluacion) combo.getSelectedItem();
+
+        Evaluacion seleccionada =
+                (Evaluacion) combo.getSelectedItem();
+
         if (seleccionada == null) {
-            throw new ValidacionException("Todavía no hay evaluaciones guardadas.");
+
+            throw new ValidacionException(
+                    "Todavía no hay evaluaciones guardadas.");
         }
+
         idAbierta = seleccionada.getId();
+
         txtNombre.setText(seleccionada.getNombre());
-        txtFecha.setText(Validador.formatear(seleccionada.getFecha()));
+
+        txtFecha.setText(
+                Validador.formatear(seleccionada.getFecha()));
+
         llenarTabla(repo.notasDe(idAbierta));
     }
 
     private void guardar() {
+
         if (tabla.isEditing()) {
             tabla.getCellEditor().stopCellEditing();
         }
-        if (modelo.getRowCount() == 0) {
-            throw new ValidacionException("Primero escriba el nombre y la fecha y pulse \"Cargar estudiantes\".");
-        }
-        LocalDate fecha = Validador.parseFecha(txtFecha.getText());
-        Map<String, String> notas = new HashMap<>();
-        for (int i = 0; i < modelo.getRowCount(); i++) {
-            notas.put(String.valueOf(modelo.getValueAt(i, 0)), String.valueOf(modelo.getValueAt(i, 3)));
-        }
-        idAbierta = repo.guardarEvaluacion(idAbierta, txtNombre.getText(), fecha, notas);
-        refrescar();
-        llenarTabla(repo.notasDe(idAbierta));
-        Mensajes.info(this, "La evaluación se guardó con las notas de todo el curso.");
-    }
 
-    private void estado(String texto, Color color) {
-        lblEstado.setForeground(color);
-        lblEstado.setText(texto);
+        if (modelo.getRowCount() == 0) {
+
+            throw new ValidacionException(
+                    "Primero escriba el nombre y la fecha y pulse \"Cargar estudiantes\".");
+        }
+
+        LocalDate fecha = Validador.parseFecha(txtFecha.getText());
+
+        Map<String, String> notas = new HashMap<>();
+
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+
+            notas.put(
+                    String.valueOf(modelo.getValueAt(i, 0)),
+                    String.valueOf(modelo.getValueAt(i, 3))
+            );
+        }
+
+        idAbierta = repo.guardarEvaluacion(
+                idAbierta,
+                txtNombre.getText(),
+                fecha,
+                notas
+        );
+
+        refrescar();
+
+        llenarTabla(repo.notasDe(idAbierta));
+
+        Mensajes.info(this,
+                "La evaluación se guardó con las notas de todo el curso.");
     }
 }
