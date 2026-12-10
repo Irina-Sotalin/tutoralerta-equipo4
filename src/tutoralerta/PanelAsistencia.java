@@ -1,6 +1,6 @@
 package tutoralerta;
+
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.time.LocalDate;
@@ -24,7 +24,6 @@ public class PanelAsistencia extends JPanel {
     private final JTextField txtFecha = new JTextField(Validador.formatear(LocalDate.now()), 10);
     private final JButton btnCargar = new JButton("Cargar lista");
     private final JButton btnGuardar = new JButton("Guardar asistencia");
-    private final JLabel lblAviso = new JLabel(" ");
     private final DefaultTableModel modelo = new DefaultTableModel(
             new Object[]{"Presente", "Cédula", "Apellidos", "Nombres"}, 0) {
         private static final long serialVersionUID = 1L;
@@ -59,7 +58,6 @@ public class PanelAsistencia extends JPanel {
         norte.add(new JLabel("Fecha de la clase (dd/MM/aaaa):"));
         norte.add(txtFecha);
         norte.add(btnCargar);
-        norte.add(lblAviso);
         add(norte, BorderLayout.NORTH);
 
         JPanel centro = new JPanel(new BorderLayout(4, 4));
@@ -100,6 +98,11 @@ public class PanelAsistencia extends JPanel {
 
     private void cargarLista() {
         LocalDate fecha = Validador.parseFecha(txtFecha.getText());
+        if (repo.existeSesion(fecha)) {
+            modelo.setRowCount(0);
+            throw new ValidacionException("Ya existe una sesión registrada el " + Validador.formatear(fecha)
+                    + ". No se creó otra.");
+        }
         List<Estudiante> lista = repo.listarEstudiantes();
         if (lista.isEmpty()) {
             modelo.setRowCount(0);
@@ -108,13 +111,6 @@ public class PanelAsistencia extends JPanel {
         modelo.setRowCount(0);
         for (Estudiante e : lista) {
             modelo.addRow(new Object[]{Boolean.TRUE, e.getCedula(), e.getApellidos(), e.getNombres()});
-        }
-        if (repo.existeSesion(fecha)) {
-            lblAviso.setForeground(new Color(180, 0, 0));
-            lblAviso.setText("Ya existe una sesión con esta fecha: no se podrá guardar otra.");
-        } else {
-            lblAviso.setForeground(Color.DARK_GRAY);
-            lblAviso.setText(" ");
         }
     }
 
@@ -126,14 +122,13 @@ public class PanelAsistencia extends JPanel {
             throw new ValidacionException("Primero elija la fecha y pulse \"Cargar lista\".");
         }
         LocalDate fecha = Validador.parseFecha(txtFecha.getText());
-
-	    if (repo.existeSesion(fecha)) {
+        if (repo.existeSesion(fecha)) {
+            modelo.setRowCount(0);
             throw new ValidacionException("Ya existe una sesión registrada el " + Validador.formatear(fecha)
                     + ". No se creó otra.");
         }
         Map<String, Boolean> asistencia = new LinkedHashMap<>();
         int presentes = 0;
-
         for (int i = 0; i < modelo.getRowCount(); i++) {
             boolean presente = Boolean.TRUE.equals(modelo.getValueAt(i, 0));
             asistencia.put(String.valueOf(modelo.getValueAt(i, 1)), presente);
@@ -143,7 +138,6 @@ public class PanelAsistencia extends JPanel {
         }
         repo.guardarSesion(fecha, asistencia);
         modelo.setRowCount(0);
-        lblAviso.setText(" ");
         refrescar();
         Mensajes.info(this, "Asistencia del " + Validador.formatear(fecha) + " guardada: "
                 + presentes + " presentes y " + (asistencia.size() - presentes) + " ausentes.");
