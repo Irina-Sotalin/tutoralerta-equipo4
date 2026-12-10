@@ -28,4 +28,9 @@ class EstadisticaNotasTest {
         // 12,875 se redondea a 12,88
         assertEquals("12,88", EstadisticaNotas.promedio(notas("18.5", "7.25")));
     }
+
+    @Test
+    void sinNotasMuestraSinNotas() {
+        assertEquals("Sin notas", EstadisticaNotas.promedio(notas()));
+    }
 }
