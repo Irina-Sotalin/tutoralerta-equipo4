@@ -22,4 +22,10 @@ class EstadisticaNotasTest {
     void promedioDeCatorceDieciseisYQuinceEs15Coma00() {
         assertEquals("15,00", EstadisticaNotas.promedio(notas("14", "16", "15")));
     }
+
+    @Test
+    void promedioDeDieciochoComaCincoYSieteComaVeinticincoSeRedondeaA12Coma88() {
+        // 12,875 se redondea a 12,88
+        assertEquals("12,88", EstadisticaNotas.promedio(notas("18.5", "7.25")));
+    }
 }
