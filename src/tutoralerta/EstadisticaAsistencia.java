@@ -1,5 +1,8 @@
 package tutoralerta;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 /** HU-B4: cálculo del porcentaje de asistencia que se muestra en la ficha del estudiante. */
 public final class EstadisticaAsistencia {
 
@@ -12,7 +15,8 @@ public final class EstadisticaAsistencia {
      * @return por ejemplo "87,5 %", o "Sin datos" si todavía no hay sesiones registradas
      */
     public static String porcentaje(int sesionesRegistradas, int sesionesPresente) {
-        double p = sesionesPresente * 100.0 / sesionesRegistradas;
-        return String.valueOf(p).replace('.', ',') + " %";
+        BigDecimal p = BigDecimal.valueOf(sesionesPresente).multiply(BigDecimal.valueOf(100))
+                .divide(BigDecimal.valueOf(sesionesRegistradas), 1, RoundingMode.HALF_UP);
+        return p.toPlainString().replace('.', ',') + " %";
     }
 }
