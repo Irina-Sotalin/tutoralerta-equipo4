@@ -16,4 +16,9 @@ class EstadisticaAsistenciaTest {
     void porcentajeDeUnaDeTresSesionesSeRedondeaA33Coma3() {
         assertEquals("33,3 %", EstadisticaAsistencia.porcentaje(3, 1));
     }
+
+    @Test
+    void sinSesionesRegistradasMuestraSinDatos() {
+        assertEquals("Sin datos", EstadisticaAsistencia.porcentaje(0, 0));
+    }
 }
