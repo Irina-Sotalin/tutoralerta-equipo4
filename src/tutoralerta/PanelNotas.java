@@ -20,7 +20,6 @@ import javax.swing.table.DefaultTableModel;
 /** HU-B3: registrar las notas de una evaluación para todo el curso y volver a abrirlas. */
 public class PanelNotas extends JPanel {
     private static final long serialVersionUID = 1L;
-
     private final Repositorio repo;
     private final JTextField txtNombre = new JTextField(18);
     private final JTextField txtFecha = new JTextField(Validador.formatear(LocalDate.now()), 10);
