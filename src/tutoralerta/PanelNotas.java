@@ -1,7 +1,6 @@
 package tutoralerta;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.FlowLayout;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -32,7 +31,6 @@ public class PanelNotas extends JPanel {
     private final JButton btnAbrir = new JButton("Abrir");
     private final DefaultComboBoxModel<Evaluacion> modeloCombo = new DefaultComboBoxModel<>();
     private final JComboBox<Evaluacion> combo = new JComboBox<>(modeloCombo);
-    private final JLabel lblEstado = new JLabel(" ");
     private final DefaultTableModel modelo = new DefaultTableModel(
             new Object[]{"Cédula", "Apellidos", "Nombres",
                     "Nota (0 a " + Validador.NOTA_MAX.toPlainString() + ")", "Promedio"},
@@ -74,7 +72,6 @@ public class PanelNotas extends JPanel {
 
         JPanel sur = new JPanel(new FlowLayout(FlowLayout.LEFT));
         sur.add(btnGuardar);
-        sur.add(lblEstado);
         add(sur, BorderLayout.SOUTH);
 
         tabla.putClientProperty("terminateEditOnFocusLost", Boolean.TRUE);
@@ -108,7 +105,6 @@ public class PanelNotas extends JPanel {
         txtNombre.setText("");
         txtFecha.setText(Validador.formatear(LocalDate.now()));
         modelo.setRowCount(0);
-        estado("Nueva evaluación: escriba el nombre y la fecha, y pulse \"Cargar estudiantes\".", Color.DARK_GRAY);
     }
 
     private void cargarEstudiantes() {
@@ -145,7 +141,6 @@ public class PanelNotas extends JPanel {
         txtNombre.setText(seleccionada.getNombre());
         txtFecha.setText(Validador.formatear(seleccionada.getFecha()));
         llenarTabla(repo.notasDe(idAbierta));
-        estado("Evaluación abierta. Puede corregir las notas y guardar de nuevo.", Color.DARK_GRAY);
     }
 
     private void guardar() {
@@ -163,7 +158,6 @@ public class PanelNotas extends JPanel {
         idAbierta = repo.guardarEvaluacion(idAbierta, txtNombre.getText(), fecha, notas);
         refrescar();
         llenarTabla(repo.notasDe(idAbierta));
-        estado("Evaluación guardada. Puede verla de nuevo con \"Abrir\".", new Color(0, 120, 0));
         Mensajes.info(this, "La evaluación se guardó con las notas de todo el curso.");
     }
 
