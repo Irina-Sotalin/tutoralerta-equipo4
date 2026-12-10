@@ -20,7 +20,7 @@ public final class EstadisticaNotas {
         for (BigDecimal nota : notas) {
             suma = suma.add(nota);
         }
-        BigDecimal promedio = suma.divide(BigDecimal.valueOf(notas.size()), 2, RoundingMode.DOWN);
+        BigDecimal promedio = suma.divide(BigDecimal.valueOf(notas.size()), 2, RoundingMode.HALF_UP);
         return promedio.toPlainString().replace('.', ',');
     }
 }
