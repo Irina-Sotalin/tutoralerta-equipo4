@@ -245,14 +245,16 @@ class PruebasLogicaTest {
     // ---------- Datos de prueba entregados (dist/datos)
 
     @Test
-    @DisplayName("Datos de prueba entregados: 12 estudiantes, 4 sesiones y 2 evaluaciones con 12 notas")
+    @DisplayName("Datos de prueba entregados: 13 estudiantes, 10 sesiones y 4 evaluaciones; la última estudiante no tiene notas")
     void datosDePruebaEntregados() {
         Path dist = Paths.get("dist", "datos");
         assumeTrue(Files.exists(dist), "No se encontro dist/datos (ejecutar desde la raiz del proyecto)");
         Repositorio real = new Repositorio(dist);
-        assertEquals(12, real.listarEstudiantes().size());
-        assertEquals(4, real.sesiones().size());
-        assertEquals(2, real.listarEvaluaciones().size());
+        assertEquals(13, real.listarEstudiantes().size());
+        assertEquals(10, real.sesiones().size());
+        assertEquals(4, real.listarEvaluaciones().size());
         assertEquals(12, real.notasDe(2).size());
+        assertEquals(12, real.notasDe(4).size());
+        assertNull(real.promedioDe("1750123413"), "La estudiante 1750123413 no debe tener notas");
     }
 }

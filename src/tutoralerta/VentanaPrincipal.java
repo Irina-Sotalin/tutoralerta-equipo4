@@ -26,7 +26,6 @@ public class VentanaPrincipal extends JFrame {
         pestanas.addTab("3. Notas", notas);
         pestanas.addChangeListener(e -> {
             estudiantes.refrescar();
-            asistencia.refrescar();
             notas.refrescar();
         });
 

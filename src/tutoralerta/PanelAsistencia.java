@@ -1,7 +1,5 @@
 package tutoralerta;
-
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
@@ -39,15 +37,6 @@ public class PanelAsistencia extends JPanel {
         }
     };
     private final JTable tabla = new JTable(modelo);
-    private final DefaultTableModel modeloSesiones = new DefaultTableModel(
-            new Object[]{"Fecha", "Presentes", "Ausentes", "% de asistencia"}, 0) {
-        private static final long serialVersionUID = 1L;
-
-        @Override
-        public boolean isCellEditable(int fila, int columna) {
-            return false;
-        }
-    };
 
     public PanelAsistencia(Repositorio repo) {
         this.repo = repo;
@@ -68,40 +57,18 @@ public class PanelAsistencia extends JPanel {
         centro.add(botones, BorderLayout.SOUTH);
         add(centro, BorderLayout.CENTER);
 
-        JScrollPane scrollSesiones = new JScrollPane(new JTable(modeloSesiones));
-        scrollSesiones.setBorder(BorderFactory.createTitledBorder("Sesiones registradas"));
-        scrollSesiones.setPreferredSize(new Dimension(100, 150));
-        add(scrollSesiones, BorderLayout.SOUTH);
-
         tabla.putClientProperty("terminateEditOnFocusLost", Boolean.TRUE);
         btnCargar.addActionListener(e -> Mensajes.proteger(this, this::cargarLista));
         txtFecha.addActionListener(e -> Mensajes.proteger(this, this::cargarLista));
         btnGuardar.addActionListener(e -> Mensajes.proteger(this, this::guardar));
-        refrescar();
-    }
-
-    /** Actualiza la tabla de sesiones registradas. */
-    public void refrescar() {
-        modeloSesiones.setRowCount(0);
-        for (Map.Entry<LocalDate, Map<String, Boolean>> s : repo.sesiones().entrySet()) {
-            int presentes = 0;
-            for (boolean p : s.getValue().values()) {
-                if (p) {
-                    presentes++;
-                }
-            }
-            int total = s.getValue().size();
-            modeloSesiones.addRow(new Object[]{Validador.formatear(s.getKey()), presentes, total - presentes,
-                    total == 0 ? "-" : Math.round(presentes * 100.0 / total) + " %"});
-        }
     }
 
     private void cargarLista() {
         LocalDate fecha = Validador.parseFecha(txtFecha.getText());
         if (repo.existeSesion(fecha)) {
-            modelo.setRowCount(0);
+            modelo.setRowCount(0); // no se muestra la lista: la sesión ya está guardada
             throw new ValidacionException("Ya existe una sesión registrada el " + Validador.formatear(fecha)
-                    + ". No se creó otra.");
+                    + ". No se puede guardar otra.");
         }
         List<Estudiante> lista = repo.listarEstudiantes();
         if (lista.isEmpty()) {
@@ -122,13 +89,15 @@ public class PanelAsistencia extends JPanel {
             throw new ValidacionException("Primero elija la fecha y pulse \"Cargar lista\".");
         }
         LocalDate fecha = Validador.parseFecha(txtFecha.getText());
+
         if (repo.existeSesion(fecha)) {
-            modelo.setRowCount(0);
+            modelo.setRowCount(0); // no se muestra la lista: la sesión ya está guardada
             throw new ValidacionException("Ya existe una sesión registrada el " + Validador.formatear(fecha)
-                    + ". No se creó otra.");
+                    + ". No se puede guardar otra.");
         }
         Map<String, Boolean> asistencia = new LinkedHashMap<>();
         int presentes = 0;
+
         for (int i = 0; i < modelo.getRowCount(); i++) {
             boolean presente = Boolean.TRUE.equals(modelo.getValueAt(i, 0));
             asistencia.put(String.valueOf(modelo.getValueAt(i, 1)), presente);
@@ -138,7 +107,6 @@ public class PanelAsistencia extends JPanel {
         }
         repo.guardarSesion(fecha, asistencia);
         modelo.setRowCount(0);
-        refrescar();
         Mensajes.info(this, "Asistencia del " + Validador.formatear(fecha) + " guardada: "
                 + presentes + " presentes y " + (asistencia.size() - presentes) + " ausentes.");
     }
