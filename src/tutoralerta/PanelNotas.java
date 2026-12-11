@@ -22,7 +22,6 @@ import javax.swing.table.DefaultTableModel;
 public class PanelNotas extends JPanel {
 
     private static final long serialVersionUID = 1L;
-
     private final Repositorio repo;
     private final JTextField txtNombre = new JTextField(18);
     private final JTextField txtFecha = new JTextField(
@@ -231,8 +230,6 @@ public class PanelNotas extends JPanel {
         refrescar();
 
         llenarTabla(repo.notasDe(idAbierta));
-
-        Mensajes.info(this,
-                "La evaluación se guardó con las notas de todo el curso.");
+        Mensajes.info(this, "La evaluación se guardó con las notas de todo el curso.");
     }
 }
