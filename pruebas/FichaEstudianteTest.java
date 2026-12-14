@@ -52,4 +52,18 @@ class FichaEstudianteTest {
         assertEquals("Parcial 2", notas.get(1).getEvaluacion());
         assertEquals("Parcial 1", notas.get(2).getEvaluacion());
     }
+
+    @Test
+    void fechasDeFaltaSeListanDeLaMasRecienteALaMasAntigua() {
+        // se guardan fuera de orden a propósito; el 20/11 estuvo presente
+        repo.guardarSesion(LocalDate.of(2026, 11, 5), asistencia(false));
+        repo.guardarSesion(LocalDate.of(2026, 12, 2), asistencia(false));
+        repo.guardarSesion(LocalDate.of(2026, 11, 20), asistencia(true));
+        repo.guardarSesion(LocalDate.of(2026, 11, 18), asistencia(false));
+
+        List<LocalDate> faltas = FichaEstudiante.fechasDeFalta(repo, ANA);
+
+        assertEquals(Arrays.asList(
+                LocalDate.of(2026, 12, 2), LocalDate.of(2026, 11, 18), LocalDate.of(2026, 11, 5)), faltas);
+    }
 }
