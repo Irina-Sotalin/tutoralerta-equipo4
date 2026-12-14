@@ -66,4 +66,15 @@ class FichaEstudianteTest {
         assertEquals(Arrays.asList(
                 LocalDate.of(2026, 12, 2), LocalDate.of(2026, 11, 18), LocalDate.of(2026, 11, 5)), faltas);
     }
+
+    @Test
+    void estudianteSinNotasNiFaltasTieneListasVacias() {
+        repo.guardarEvaluacion(null, "Parcial 1", LocalDate.of(2026, 11, 5), nota("14"));
+        repo.guardarSesion(LocalDate.of(2026, 11, 5), asistencia(true));
+        // Beto se registra después: no tiene notas ni filas de asistencia
+        repo.agregarEstudiante("1750000002", "Beto", "Bravo", "beto@epn.edu.ec");
+
+        assertTrue(FichaEstudiante.notas(repo, "1750000002").isEmpty());
+        assertTrue(FichaEstudiante.fechasDeFalta(repo, "1750000002").isEmpty());
+    }
 }
