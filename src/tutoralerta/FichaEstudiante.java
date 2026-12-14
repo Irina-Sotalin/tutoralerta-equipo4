@@ -40,4 +40,16 @@ public final class FichaEstudiante {
         lista.sort(Comparator.comparing(NotaFicha::getFecha).reversed());
         return lista;
     }
+
+    /** Fechas en que el estudiante faltó, de la más reciente a la más antigua. */
+    public static List<LocalDate> fechasDeFalta(Repositorio repo, String cedula) {
+        List<LocalDate> fechas = new ArrayList<>();
+        // repo.sesiones() ya viene ordenado de la más reciente a la más antigua
+        for (Map.Entry<LocalDate, Map<String, Boolean>> sesion : repo.sesiones().entrySet()) {
+            if (!sesion.getValue().get(cedula)) {
+                fechas.add(sesion.getKey());
+            }
+        }
+        return fechas;
+    }
 }
