@@ -35,7 +35,9 @@ public final class FichaEstudiante {
         List<NotaFicha> lista = new ArrayList<>();
         for (Evaluacion ev : repo.listarEvaluaciones()) {
             BigDecimal nota = repo.notasDe(ev.getId()).get(cedula);
-            lista.add(new NotaFicha(ev.getNombre(), ev.getFecha(), nota));
+            if (nota != null) {
+                lista.add(new NotaFicha(ev.getNombre(), ev.getFecha(), nota));
+            }
         }
         lista.sort(Comparator.comparing(NotaFicha::getFecha).reversed());
         return lista;
@@ -46,7 +48,7 @@ public final class FichaEstudiante {
         List<LocalDate> fechas = new ArrayList<>();
         // repo.sesiones() ya viene ordenado de la más reciente a la más antigua
         for (Map.Entry<LocalDate, Map<String, Boolean>> sesion : repo.sesiones().entrySet()) {
-            if (!sesion.getValue().get(cedula)) {
+            if (Boolean.FALSE.equals(sesion.getValue().get(cedula))) {
                 fechas.add(sesion.getKey());
             }
         }
