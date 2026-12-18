@@ -19,14 +19,30 @@ public final class ClasificacionRiesgo {
      * - "Alto" si asistencia < 70 o promedio < 14
      * - "Medio" si asistencia < 80 o promedio < 16
      * - "Bajo" en los demás casos
+     *
+     * Si el estudiante no tiene notas (promedio null) se clasifica solo por su asistencia; si no hay
+     * sesiones registradas (asistencia null), solo por su promedio; si no hay ninguno de los dos, es "Bajo".
      */
     public static String calcular(BigDecimal porcentajeAsistencia, BigDecimal promedioNotas) {
+        if (promedioNotas == null) {
+            return porAsistencia(porcentajeAsistencia);
+        }
         if (porcentajeAsistencia.compareTo(LIMITE_ASISTENCIA_ALTO) < 0
                 || promedioNotas.compareTo(LIMITE_PROMEDIO_ALTO) < 0) {
             return "Alto";
         }
         if (porcentajeAsistencia.compareTo(LIMITE_ASISTENCIA_MEDIO) < 0
                 || promedioNotas.compareTo(LIMITE_PROMEDIO_MEDIO) < 0) {
+            return "Medio";
+        }
+        return "Bajo";
+    }
+
+    private static String porAsistencia(BigDecimal porcentajeAsistencia) {
+        if (porcentajeAsistencia.compareTo(LIMITE_ASISTENCIA_ALTO) < 0) {
+            return "Alto";
+        }
+        if (porcentajeAsistencia.compareTo(LIMITE_ASISTENCIA_MEDIO) < 0) {
             return "Medio";
         }
         return "Bajo";
