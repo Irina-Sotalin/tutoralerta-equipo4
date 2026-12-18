@@ -22,4 +22,19 @@ class ClasificacionRiesgoSinDatosTest {
     void sinNotasYNoventaPorCientoDeAsistenciaEsBajo() {
         assertEquals("Bajo", ClasificacionRiesgo.calcular(new BigDecimal("90"), null));
     }
+
+    @Test
+    void sinSesionesYPromedioDoceEsAlto() {
+        assertEquals("Alto", ClasificacionRiesgo.calcular(null, new BigDecimal("12")));
+    }
+
+    @Test
+    void sinSesionesYPromedioQuinceEsMedio() {
+        assertEquals("Medio", ClasificacionRiesgo.calcular(null, new BigDecimal("15")));
+    }
+
+    @Test
+    void sinSesionesYPromedioDiecisieteEsBajo() {
+        assertEquals("Bajo", ClasificacionRiesgo.calcular(null, new BigDecimal("17")));
+    }
 }
