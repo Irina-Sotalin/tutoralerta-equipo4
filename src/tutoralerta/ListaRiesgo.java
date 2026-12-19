@@ -56,6 +56,8 @@ public final class ListaRiesgo {
                 filas.add(new Fila(e, nivel, EstadisticaAsistencia.porcentaje(registradas, presentes), textoPromedio));
             }
         }
+        // los de nivel Alto primero; la lista de estudiantes ya viene ordenada por apellido
+        filas.sort(Comparator.comparingInt(f -> "Alto".equals(f.getNivel()) ? 0 : 1));
         return filas;
     }
 }
