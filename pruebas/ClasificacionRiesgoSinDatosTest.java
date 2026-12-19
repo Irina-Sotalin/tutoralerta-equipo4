@@ -37,4 +37,9 @@ class ClasificacionRiesgoSinDatosTest {
     void sinSesionesYPromedioDiecisieteEsBajo() {
         assertEquals("Bajo", ClasificacionRiesgo.calcular(null, new BigDecimal("17")));
     }
+
+    @Test
+    void sinNotasNiSesionesEsBajo() {
+        assertEquals("Bajo", ClasificacionRiesgo.calcular(null, null));
+    }
 }
