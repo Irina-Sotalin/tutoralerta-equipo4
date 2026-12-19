@@ -24,6 +24,9 @@ public final class ClasificacionRiesgo {
      * sesiones registradas (asistencia null), solo por su promedio; si no hay ninguno de los dos, es "Bajo".
      */
     public static String calcular(BigDecimal porcentajeAsistencia, BigDecimal promedioNotas) {
+        if (porcentajeAsistencia == null && promedioNotas == null) {
+            return "Bajo";
+        }
         if (promedioNotas == null) {
             return porAsistencia(porcentajeAsistencia);
         }
