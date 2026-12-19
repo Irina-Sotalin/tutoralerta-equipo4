@@ -70,4 +70,16 @@ class ListaRiesgoTest {
 
         assertTrue(ListaRiesgo.armar(repo).isEmpty());
     }
+
+    @Test
+    void losDeRiesgoAltoVanAntesQueLosDeRiesgoMedio() {
+        // Zambrano (Alto) va primero aunque su apellido sea posterior al de Andrade (Medio)
+        curso(new String[][]{{"1750000001", "Zambrano", "Alto"}, {"1750000002", "Andrade", "Medio"}});
+
+        List<ListaRiesgo.Fila> lista = ListaRiesgo.armar(repo);
+
+        assertEquals(2, lista.size());
+        assertEquals("Zambrano", apellido(lista, 0));
+        assertEquals("Andrade", apellido(lista, 1));
+    }
 }
