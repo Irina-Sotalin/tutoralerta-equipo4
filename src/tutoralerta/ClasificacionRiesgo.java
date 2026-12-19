@@ -27,6 +27,9 @@ public final class ClasificacionRiesgo {
         if (promedioNotas == null) {
             return porAsistencia(porcentajeAsistencia);
         }
+        if (porcentajeAsistencia == null) {
+            return porPromedio(promedioNotas);
+        }
         if (porcentajeAsistencia.compareTo(LIMITE_ASISTENCIA_ALTO) < 0
                 || promedioNotas.compareTo(LIMITE_PROMEDIO_ALTO) < 0) {
             return "Alto";
@@ -43,6 +46,16 @@ public final class ClasificacionRiesgo {
             return "Alto";
         }
         if (porcentajeAsistencia.compareTo(LIMITE_ASISTENCIA_MEDIO) < 0) {
+            return "Medio";
+        }
+        return "Bajo";
+    }
+
+    private static String porPromedio(BigDecimal promedioNotas) {
+        if (promedioNotas.compareTo(LIMITE_PROMEDIO_ALTO) < 0) {
+            return "Alto";
+        }
+        if (promedioNotas.compareTo(LIMITE_PROMEDIO_MEDIO) < 0) {
             return "Medio";
         }
         return "Bajo";

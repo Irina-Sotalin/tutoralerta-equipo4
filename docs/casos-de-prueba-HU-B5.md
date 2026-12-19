@@ -48,6 +48,6 @@ La lista muestra solo los niveles alto y medio: primero los de alto y, dentro de
 | Caso de prueba | Entrada1: estudiantes y su nivel | Entrada2 | Resultado esperado |
 |---|---|---|---|
 | HU-B5-CP3 (a) | Andrade (Bajo), Bravo (Medio) | - | Solo Bravo: los de riesgo bajo no aparecen |
-| HU-B5-CP3 (b) | Zambrano (Medio), Torres (Alto) | - | Torres, Zambrano: el nivel alto va primero aunque su apellido sea posterior |
+| HU-B5-CP3 (b) | Zambrano (Alto), Andrade (Medio) | - | Zambrano, Andrade: el nivel alto va primero aunque su apellido sea posterior |
 | HU-B5-CP3 (c) | Zambrano (Alto), Andrade (Alto), Mena (Alto) | - | Andrade, Mena, Zambrano: dentro del mismo nivel, por apellido |
 | HU-B5-CP3 (d) | Andrade (Bajo), Bravo (Bajo) | - | Lista vacía, sin error |
