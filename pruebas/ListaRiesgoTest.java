@@ -82,4 +82,16 @@ class ListaRiesgoTest {
         assertEquals("Zambrano", apellido(lista, 0));
         assertEquals("Andrade", apellido(lista, 1));
     }
+
+    @Test
+    void dentroDelMismoNivelSeOrdenaPorApellido() {
+        curso(new String[][]{{"1750000001", "Zambrano", "Alto"}, {"1750000002", "Andrade", "Alto"},
+            {"1750000003", "Mena", "Alto"}});
+
+        List<ListaRiesgo.Fila> lista = ListaRiesgo.armar(repo);
+
+        assertEquals("Andrade", apellido(lista, 0));
+        assertEquals("Mena", apellido(lista, 1));
+        assertEquals("Zambrano", apellido(lista, 2));
+    }
 }
