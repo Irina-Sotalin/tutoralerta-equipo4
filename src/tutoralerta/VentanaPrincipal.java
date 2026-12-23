@@ -20,16 +20,19 @@ public class VentanaPrincipal extends JFrame {
         PanelAsistencia asistencia = new PanelAsistencia(repo);
         PanelNotas notas = new PanelNotas(repo);
         PanelFicha ficha = new PanelFicha(repo);
+        PanelRiesgo riesgo = new PanelRiesgo(repo);
 
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.addTab("1. Estudiantes", estudiantes);
         pestanas.addTab("2. Asistencia", asistencia);
         pestanas.addTab("3. Notas", notas);
         pestanas.addTab("4. Ficha", ficha);
+        pestanas.addTab("5. Riesgo", riesgo);
         pestanas.addChangeListener(e -> {
             estudiantes.refrescar();
             notas.refrescar();
             ficha.refrescar();
+            riesgo.refrescar();
         });
 
         JLabel pie = new JLabel("Datos guardados en: " + repo.getCarpeta().toAbsolutePath());
